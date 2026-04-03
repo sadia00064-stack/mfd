@@ -1,0 +1,514 @@
+<style> 
+
+
+</style>
+<script>
+	   var actype = <?php echo $_SESSION['AccountObject']['accounttype'] ?>;
+	</script>
+<div class="element-wrapper">
+    <div aria-hidden="true" class="onboarding-modal modal fade animated" id="mdEdit" role="dialog">
+    </div>
+    <div class="element-actions"></div>
+    <!--<div class="element-header">Flight Schedule</div>-->
+    
+    <div class="element-box-tp">        
+        
+         <div class="section" id="dvPilotHour">
+            <div class="sHeader2">Pending Confirmation</div>
+            <div class="sBody">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="form-group row" style="padding-left:10px">
+                            <label class="col-md-4">Pilot:</label>
+                            <div class="col-md-8" id="dropPilot">
+                                <?php echo $Pilots ?>
+                            </div>
+                            <div class="col-md-8" id="textPilot" style="display:none">
+                                <strong><?php echo $_SESSION['AccountObject']['pfirstname'].' '.$_SESSION['AccountObject']['plastname'] ?></strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group row" style="padding-left:10px">
+                            <label class="col-md-4">Aircraft:</label>
+                            <div class="col-md-8">
+                                <?php echo $Aircrafts ?>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2"></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="form-group row" style="padding-left:10px">
+
+                            <label class="col-md-4">Date (From/To)</label>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control multi-daterange-new-3" id="txDate" name="txDate" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary" onclick="loadActivityTable()">Filter List</button>
+                    </div>
+                    <div class="col-md-5">
+                    </div>
+                </div>
+                 <div class="table-responsive" style="font-size:0.8rem">
+                    <table id="tbActivity" width="100%" class="table table-striped table-lightfont" style="width: 100%;">
+                        <thead class="theader" style="">
+                            <tr>
+                                <th>Flight DATE</th>
+                                <th>PIC</th>
+                                <th>AIRCRAFT</th>
+                                <th>FROM</th>
+                                <th>To</th>
+                                <th>Departure Time</th>
+                                <? if ($_SESSION['AccountObject']['accounttype']==1 ){ ?> 
+									
+								<th>Sent Date</th>
+								<? } ?>
+								<th>Status</th>
+                                
+								<th></th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<div class="element-wrapper">
+    <div aria-hidden="true" class="onboarding-modal modal fade animated" id="mdEdit" role="dialog">
+    </div>
+    <div class="element-actions"></div>
+    <!--<div class="element-header">Flight Schedule</div>-->
+    
+    <div class="element-box-tp">        
+        
+         <div class="section" id="dvPilotHour">
+            <div class="sHeader2">Past Pending Flight Log</div>
+            <div class="sBody">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="form-group row" style="padding-left:10px">
+                            <label class="col-md-4">Pilot:</label>
+                            <div class="col-md-8" id="dropPilot">
+                                <?php echo $Pilots1 ?>
+                            </div>
+                            <div class="col-md-8" id="textPilot" style="display:none">
+                                <strong><?php echo $_SESSION['AccountObject']['pfirstname'].' '.$_SESSION['AccountObject']['plastname'] ?></strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-group row" style="padding-left:10px">
+                            <label class="col-md-4">Aircraft:</label>
+                            <div class="col-md-8">
+                                <?php echo $Aircrafts1 ?>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2"></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="form-group row" style="padding-left:10px">
+
+                            <label class="col-md-4">Date (From/To)</label>
+                            <div class="col-md-8">
+                                <input type="text" class="form-control multi-daterange-new-2" id="txDate1" name="txDate1" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary" onclick="loadActivityTable1()">Filter List</button>
+                    </div>
+                    <div class="col-md-5">
+                    </div>
+                </div>
+                 <div class="table-responsive" style="font-size:0.8rem">
+                    <table id="tbActivity1" width="100%" class="table table-striped table-lightfont" style="width: 100%;">
+                        <thead class="theader" style="">
+                            <tr>
+                                <th>Flight DATE</th>
+                                <th>PIC</th>
+                                <th>AIRCRAFT</th>
+                                <th>FROM</th>
+                                <th>To</th>
+                                <th>Departure Time</th>
+								  <? if ($_SESSION['AccountObject']['accounttype']==1 ){ ?> 
+                                <th>Sent Date</th>
+								  <? } ?>
+                                 <th></th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+       
+         
+    </div>
+</div>
+<script type="text/javascript">
+    
+    var ac_table = '';
+    var type = '<?php echo $Type ?>';
+    var pilotid = '<?php echo $PilotID ?>';
+ 
+     $(document).ready(function () {
+         loadActivityTable();
+		  loadActivityTable1();
+         
+         if(actype==2)
+         {
+            $('#dropPilot').hide();
+            $('#textPilot').show();
+         }
+     });
+    
+
+	
+    function loadActivityTable()
+    {
+        var startDate = $('#txDate').data('daterangepicker').startDate;
+        startDate = moment(startDate).format('YYYY/MM/DD');
+        
+        var endDate = $('#txDate').data('daterangepicker').endDate;
+        endDate = moment(endDate).format('YYYY/MM/DD');
+        
+        pilotid = $('#drpPilot :selected').val();
+        var aircraft = $('#drpAircraft :selected').val();
+        if(aircraft === -1 || aircraft === "-1")
+        {
+            aircraft = "";
+        }
+        if(pilotid == -1 || pilotid == "-1" || pilotid == null)
+        {
+            pilotid = "";
+        }
+        $('#tbActivity').DataTable().clear().destroy();
+        var lurl = "<?php echo base_url(); ?>MyAccount/getFlightSchedule_req1?pilotid="+pilotid+"&type="+type+
+                "&status=0&from="+startDate+"&to="+endDate+"&Aircraft="+aircraft;
+        ac_table = $("#tbActivity").DataTable({
+            //"bRetrieve": true,
+            searching: true, "bLengthChange": true,"bInfo": true,
+            "pageLength": 25,paging: true,
+			 "order": [[ 0, "desc" ]],
+            "sAjaxSource": lurl,
+            "aoColumns": [
+			
+                { 
+                    data: 'leg_out_time',
+                    "render":function(data)
+                    {
+                        return moment(data).format('MM/DD/YYYY');
+                    }
+                },
+				        { 
+                    data: 'leg_out_time',
+                    "render":function(data,type,full)
+                    {
+                        return full['firstname']+' '+full['lastname'];
+                    }
+                },
+                { 
+                    data: 'aircrafttailnumber',
+                },
+                { data: 'departure_airport'},
+                { data: 'arrival_airport'},
+               {  data: 'leg_out_time',
+                    "render":function(data)
+                    {
+                        return moment(data).format('HH:mm');
+						}
+				},
+				  <? if ($_SESSION['AccountObject']['accounttype']==1 ){ ?> 
+				{  data: '_date',
+                    "render":function(data)
+                    {
+				//return data;
+				 return moment(data).format('MM/DD/YYYY');
+                       // return moment(data).format('HH:mm');
+						}
+				},
+				  <? } ?>
+				
+				 {  data: 'pilot_status',
+                    "render":function(data, type, full)
+                    {
+					
+					if(data ==null)
+                        {
+                            return '<span class="btn btn-link"  onclick="ChangeStatus(1,'+full['id']+')">Accept</span><br><span class="btn btn-link"  onclick="ChangeStatus(2,'+full['id']+')">Reject</span>';
+                        }
+						if(data ==1)
+                        {
+                            return '<span>Accepted</span> ';
+                        }
+						if(data ==0)
+                        {
+                           return '<span>Rejected</span> ';
+                        }
+					return data;
+                       // return moment(data).format('HH:mm');
+						}
+				},
+				 {
+                    data: 'id',
+                    "render":function(data, type, full)
+                    {
+                        
+						 if('<?php echo $_SESSION['AccountType']?>'==="Operator")
+        {
+						var btn = '<a class="btn btn-link" href="<?php echo base_url() ?>/MyAccount/AddTrip?TripID='+
+                                data+'&SFID='+full['scheduleflightid']+'">Edit</a>';
+
+                     
+					 if(full['scheduleflightid'] != null && full['scheduleflightid'] != '')
+                        {
+					if(full['schedule_status']!=1){ //if flight log is not entered before
+                            btn = btn + ' <br /> '+
+                                    '<span class="btn btn-link"  onclick="FlightEnter('+data+')"> Create Flight Log</span>';
+					}
+					}
+                         return btn; 
+                        
+                    }
+					
+					else 
+					return '';
+					}
+					
+                },
+               
+                {
+                    data: 'id',
+                    "render":function(data)
+                    {
+                       	 if('<?php echo $_SESSION['AccountType']?>'==="Operator")
+        {
+					   if(actype !== 4 && actype !== 5)
+                        {
+                            return '<span class="btn btn-link"  onclick="DelLogbook('+data+')">Delete</span>';
+                        }
+		}
+                        return '';
+                    }
+                }
+            ]
+
+        });
+    }
+    
+	
+	
+    function loadActivityTable1()
+    {
+        var startDate = $('#txDate1').data('daterangepicker').startDate;
+        startDate = moment(startDate).format('YYYY/MM/DD');
+        
+        var endDate = $('#txDate1').data('daterangepicker').endDate;
+        endDate = moment(endDate).format('YYYY/MM/DD');
+        
+        pilotid = $('#drpPilot1 :selected').val();
+        var aircraft = $('#drpAircraft1 :selected').val();
+        if(aircraft === -1 || aircraft === "-1")
+        {
+            aircraft = "";
+        }
+        if(pilotid == -1 || pilotid == "-1" || pilotid == null)
+        {
+            pilotid = "";
+        }
+        $('#tbActivity1').DataTable().clear().destroy();
+        var lurl = "<?php echo base_url(); ?>MyAccount/getFlightSchedule_req1?pilotid="+pilotid+"&type="+type+
+                "&from="+startDate+"&to="+endDate+"&Aircraft="+aircraft;
+        ac_table = $("#tbActivity1").DataTable({
+            //"bRetrieve": true,
+            searching: true, "bLengthChange": true,"bInfo": true,
+            "pageLength": 25,paging: true,
+			 "order": [[ 0, "desc" ]],
+            "sAjaxSource": lurl,
+            "aoColumns": [
+			
+                { 
+                    data: 'leg_out_time',
+                    "render":function(data)
+                    {
+                        return moment(data).format('MM/DD/YYYY');
+                    }
+                },
+				{ 
+                    data: 'leg_out_time',
+                    "render":function(data,type,full)
+                    {
+                        return full['firstname']+' '+full['lastname'];
+                    }
+                },
+                { 
+                    data: 'aircrafttailnumber',
+                },
+                { data: 'departure_airport'},
+                { data: 'arrival_airport'},
+               {  data: 'leg_out_time',
+                    "render":function(data)
+                    {
+                        return moment(data).format('HH:mm');
+						}
+				},
+				  <? if ($_SESSION['AccountObject']['accounttype']==1 ){ ?> 
+				{  data: '_date',
+                    "render":function(data)
+                    {
+				//return data;
+				 return moment(data).format('MM/DD/YYYY');
+                       // return moment(data).format('HH:mm');
+						}
+				},
+				  <? } ?>
+				
+				 {
+                    data: 'id',
+                    "render":function(data, type, full)
+                    {
+                        var btn = '<a class="btn btn-link" href="<?php echo base_url() ?>/MyAccount/AddTrip?TripID='+
+                                data+'&SFID='+full['scheduleflightid']+'">Edit</a>';
+
+                     
+					 if(full['scheduleflightid'] != null && full['scheduleflightid'] != '')
+                        {
+					if(full['schedule_status']!=1){ //if flight log is not entered before
+                            btn = btn + ' <br /> '+
+                                    '<span class="btn btn-link"  onclick="FlightEnter('+data+')"> Create Flight Log</span>';
+					}
+					}
+                         return btn; 
+                        
+                    }
+                },
+               
+                {
+                    data: 'id',
+                    "render":function(data)
+                    {
+                        if(actype !== 4 && actype !== 5)
+                        {
+                            return '<span class="btn btn-link"  onclick="DelLogbook('+data+')">Delete</span>';
+                        }
+                        return '';
+                    }
+                }
+            ]
+
+        });
+    }
+    
+    function DelLogbook(id)
+    {
+        if('<?php echo $_SESSION['AccountType']?>'===5)
+        {
+            swal('Only View Operation is Allowed For FAA User.');
+            return; 
+        }
+        
+        if(confirm('Are you sure you want to delete this item?')=== false)
+        {
+            return; 
+        }
+        $("#loaderwrapper").show();
+        $.ajax({
+            type: 'GET',
+            url: '<?php echo base_url(); ?>MyAccount/DelLogbook/'+id,
+            data: {},
+            success: function (response) {
+                if(response === 'Success')
+                {
+                    swal("Record deleted successfully");
+                    //ac_table.ajax.reload();
+                    loadActivityTable();
+                }
+                else
+                {
+                    swal(response);
+                }
+                $("#loaderwrapper").hide();
+
+            },
+            error: function (response) {
+
+                $("#loaderwrapper").hide();
+                swal(response);
+            }
+        });
+    }
+
+	/*************/
+	function ChangeStatus(status,id)
+    {
+        $("#loaderwrapper").show();
+        $.ajax({
+            type: 'GET',
+            url: '<?php echo base_url(); ?>MyAccount/UpdateStatus/'+id+'?status='+status,
+            data: {},
+            success: function (response) {
+                if(response === 'Success')
+                {
+					if(status==1)
+                    swal("Flight added to Flight Schedule");
+				else 
+					swal("Flight Rejected");
+                    //ac_table.ajax.reload();
+                    loadActivityTable();
+                }
+                else
+                {
+                    swal(response);
+                }
+                $("#loaderwrapper").hide();
+
+            },
+            error: function (response) {
+
+                $("#loaderwrapper").hide();
+                swal(response);
+            }
+        });
+    }
+    
+	
+	/***********/
+    function FlightEnter(id)
+    {
+        window.location.href = '<?php echo base_url() ?>Recording/NewFlightTimes?schid='+id;
+        //  $("#loaderwrapper").show();
+        // $.ajax({
+        //     type: 'POST',
+        //     url: '<?php echo base_url(); ?>MyAccount/GetLogBookEdit/'+id,
+        //     data: {isEntered: 'Yes'},
+        //     success: function (response) {
+        //         $("#loaderwrapper").hide();
+                
+        //         $('#mdEdit').html(response);
+        //         $('#mdEdit').modal('show');
+                
+        //     },
+        //     error: function (response) {
+
+        //         $("#loaderwrapper").hide();
+        //         swal(response);
+        //     }
+        // });
+    }
+    
+</script>

@@ -1,0 +1,25 @@
+oapp/logs/
+config/config.php
+config/database.php
+
+# 🔒 Secrets / config files
+config/constants.php
+config/stripe.php
+.env
+*.env
+
+# 📦 ZIP files
+*.zip
+
+
+
+# 🧠 OS files
+.DS_Store
+Thumbs.db
+
+# 🧪 Logs
+*.log
+
+# 🔐 IDE files
+.vscode/
+.idea/

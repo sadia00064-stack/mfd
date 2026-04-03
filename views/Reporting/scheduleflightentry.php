@@ -1,0 +1,91 @@
+<style> 
+
+
+
+.fc-day-grid-event .fc-content {
+    white-space: pre-wrap;
+    overflow: hidden;
+}
+
+</style>
+<div class="element-wrapper">
+    <div class="element-actions"></div>
+    <div class="element-header">Schedule Flight Entry</div>
+    
+    <div class="element-box-tp">        
+        
+         <div class="section" id="dvPilotHour">
+            <div class="sHeader2">Flight Time Entry</div>
+                
+            <div class="sBody">
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group row" >
+                            <label class="col-md-4">Pilot:</label>
+                            <div class="col-md-8">
+                                <?php echo $Pilots ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="dvCalender">
+                    
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+<script type="text/javascript">
+    
+    var pq_table = '';
+    var actype = <?php echo $_SESSION['AccountObject']['accounttype'] ?>;
+     $(document).ready(function () {
+         MyCalendar.InitializeFullCalender('dvCalender', 'month', []);
+         loadCalender();
+     });
+     
+     function loadCalender()
+     {
+        var pilot = $('#drpPilot :selected').val();
+        pilot = (pilot==='-1'?'':pilot);
+        //Get data
+        $("#loaderwrapper").show();
+        $.ajax({
+            type: 'GET',
+            url: '<?php echo base_url(); ?>Reporting/GetFlightTime_req',
+            data: {pilot:pilot},
+            success: function (response) {
+                $("#loaderwrapper").hide();
+                    msg = JSON.parse(response);
+                    var eventArray = [];
+                    //build events 
+                    for (i = 0; i < msg.length; i++) {
+                            var sttime = msg[i].leg_out_time.split(" "); 
+                            var Edtime = msg[i].leg_in_time.split(" ");   
+                          
+                            eventArray.push({
+                                id: msg[i].id,
+                                title: msg[i].pilotname + " " + msg[i].departure_airport + "->" + msg[i].arrival_airport + "\n" + sttime[1].slice(0, -3) + " -> " + Edtime[1].slice(0, -3),
+                                start: sttime[0], 
+                                end: Edtime[0],
+//                                color: 'red',
+                                allDay: false
+                            });
+                    }
+                    $('#dvCalender').fullCalendar('removeEvents');
+                    $('#dvCalender').fullCalendar('addEventSource', eventArray);         
+                    $('#dvCalender').fullCalendar('rerenderEvents' );
+
+                
+            },
+            error: function (response) {
+
+                $("#loaderwrapper").hide();
+                swal(response);
+            }
+        });
+     }
+</script>

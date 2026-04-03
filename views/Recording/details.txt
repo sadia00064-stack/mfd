@@ -1,0 +1,140 @@
+	/******
+    
+    function SaveLeg()
+    {
+        //Validate
+        
+        //Pilots 
+        var pilots = [];
+
+        $("#tbPilots tbody tr").each(function (i, row) {
+            var p = $(".drpPilot", row);
+            var c = $(".drCrewPosition", row);
+            
+            if(c.val() !== "-1"  && p.val() !== "-1")
+            {
+                pilots.push({pilot:p.val(), cpos: c.val()});
+            }
+        });
+        $('#txPilotCPS').val(JSON.stringify(pilots));
+        
+        
+        if($.isEmptyObject(pilots))
+        {
+            swal('Please input at least one pilot and the crew position');
+            return; 
+        }
+        
+        //Curencies 
+        
+        var currencies = [];
+        //$('#tbPilots tbody tr:first select.drpPilot')
+                var pl = $('#tbPilots tbody tr:first select.drpPilot').val();
+                $("#tbCurrency tbody tr").each(function (i, row) {
+                    var c = $(".drpCurrency", row);
+                    var n = $(".drpNoOfTimes", row);
+                    
+                    if(c.val() !== "-1"  && n.val() !== "-1")
+                    {
+                        currencies.push({pilot:pl, currency:c.val(), number: n.val()});
+                    }
+                });
+                $('#txCurrencies').val(JSON.stringify(currencies));
+                
+                
+                
+                if($('#drpAircraft :selected').val() === '-1')
+                {
+                    swal('Please select an aircraft');
+                    return; 
+                }
+            
+                
+                //dtOutTime
+                if(moment($('#dtOutTime').val()) > moment())
+                {
+                    swal('Out time should not be a future date');
+                    return; 
+                }
+        //        if(moment($('#dtInTime').val()) > moment())
+        //        {
+        //            swal('In time should not be a future date');
+        //            return; 
+        //        }
+                
+        //        if(moment($('#dtOutTime').val()) > moment($('#dtInTime').val())  )
+        //        {
+        //            swal('Out time must be before in time');
+        //            return; 
+        //        }
+        
+        //Verification for first leg type and colleague
+        
+        if($('#drpLegType1 :selected').val() === '-1')
+        {
+            swal('Please select a leg type');
+            return; 
+        }
+        
+        if($('#txFrom1').val() === '' || $('#txTo1').val() === '')
+        {
+            swal('Please input From/To airports');
+            return; 
+        }
+         
+        
+        /* if($('#txBlock1').val() === '')
+        {
+            swal('Please input out/in time');
+            return; 
+        } */
+        
+        
+        var frmData = {};
+        var l_info = $('#frmAddLeg').serializeArray({ checkboxesAsBools: true });
+        $.each(l_info, function (key, input) {
+
+             frmData[input.name] = input.value;
+
+        });
+
+        //Send data
+        $("#loaderwrapper").show();
+        $.ajax({
+            type: 'POST',
+            url: '<?php echo base_url(); ?>Recording/SaveNewLeg',
+            data: frmData,
+            success: function (response) {
+                $("#loaderwrapper").hide();
+                try 
+                {
+                    var res = JSON.parse(response);
+                    if(res.Check === true)
+                    {
+                        swal(res.Message);
+                        clearField();
+                    }
+                    else
+                    {
+                        swal(res.Message);
+                    
+					}
+
+					return;
+					}
+                catch(ex)
+                {
+                   swal(response); 
+                }
+                
+
+            },
+            error: function (response) {
+
+                $("#loaderwrapper").hide();
+                swal(response);
+            }
+        });
+        
+    }
+************/
